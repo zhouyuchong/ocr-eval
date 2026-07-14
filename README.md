@@ -69,6 +69,7 @@ uv sync
 在 NVIDIA GPU 服务器上直接运行：
 
 ```bash
+CUDA_VISIBLE_DEVICES=7 \
 HF_HUB_OFFLINE=1 \
 PYTORCH_ENABLE_MPS_FALLBACK=0 \
 uv run python -m ocr_eval \
@@ -85,8 +86,11 @@ uv run python -m ocr_eval \
 ```bash
 MODEL_DIR=/data/models \
 MODEL_PATH=/models/olmOCR-2-7B-1025-FP8 \
+GPU_ID=7 \
 docker compose up --build -d
 ```
+
+其中 `7` 表示物理编号为 7 的 GPU，也就是第 8 张卡。进程内部通常会将它显示为 `cuda:0`，这是 `CUDA_VISIBLE_DEVICES` 的正常重编号行为。
 
 然后在服务器或同网络客户端调用：
 
