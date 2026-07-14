@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.py text
+*.toml text
+*.yaml text
+*.yml text
+*.md text
+*.json text
+*.jsonl text
+*.sh text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.safetensors binary
+*.bin binary
+*.pt binary

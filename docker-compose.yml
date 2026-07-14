@@ -1,0 +1,22 @@
+services:
+  olmocr:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./weights/huggingface:/root/.cache/huggingface
+      - ${MODEL_DIR:-./weights/models}:/models:ro
+    environment:
+      HF_HOME: /root/.cache/huggingface
+      HF_TOKEN: ${HF_TOKEN:-}
+      MODEL_PATH: ${MODEL_PATH:-allenai/olmOCR-2-7B-1025-FP8}
+    shm_size: "32gb"
+    ipc: host
+    gpus: all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

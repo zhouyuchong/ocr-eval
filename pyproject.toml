@@ -1,0 +1,34 @@
+[project]
+name = "ocr-eval"
+version = "0.1.0"
+description = "Extensible OCR model evaluation runner"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "accelerate>=1.0.0",
+  "compressed-tensors>=0.15.0",
+  "olmocr>=0.4.0",
+  "openai>=1.0.0",
+  "pillow>=10.0.0",
+  "pypdf>=5.0.0",
+  "psutil>=5.9.0",
+  "torch>=2.6.0",
+  "torchvision>=0.20.0",
+  "transformers>=4.49.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ocr_eval"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+ocr-eval = "ocr_eval.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
