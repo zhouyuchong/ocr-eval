@@ -15,7 +15,7 @@ uv sync --extra test
 ```bash
 uv run python -m ocr_eval \
   --runtime mock \
-  --input data/doc1.pdf \
+  --input /path/to/document.pdf \
   --output results/mock
 ```
 
@@ -32,7 +32,7 @@ uv run python -m ocr_eval \
   --runtime server \
   --model allenai/olmOCR-2-7B-1025-FP8 \
   --base-url http://localhost:8000 \
-  --input data/doc1.pdf \
+  --input /path/to/document.pdf \
   --output results/olmocr-2-7B-1025-FP8
 ```
 
@@ -74,7 +74,7 @@ PYTORCH_ENABLE_MPS_FALLBACK=0 \
 uv run python -m ocr_eval \
   --runtime local \
   --model /data/models/olmOCR-2-7B-1025-FP8 \
-  --input data/doc1.pdf \
+  --input /path/to/document.pdf \
   --output results/olmocr-rhel8
 ```
 
@@ -95,6 +95,6 @@ uv run python -m ocr_eval \
   --runtime server \
   --model allenai/olmOCR-2-7B-1025-FP8 \
   --base-url http://127.0.0.1:8000 \
-  --input data/doc1.pdf \
+  --input /path/to/document.pdf \
   --output results/olmocr-rhel8-server
 ```
